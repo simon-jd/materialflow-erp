@@ -4,7 +4,7 @@
 ARG KEYCLOAK_VERSION=26.3.3
 
 # The shared realm only lists localhost redirect URIs; add the public ones (see the jq filter).
-FROM alpine:3.22 AS realm
+FROM alpine:3.24 AS realm
 RUN apk add --no-cache jq
 COPY deploy/docker/keycloak-realm-aws.jq deploy/compose/keycloak/materialflow-realm.json /in/
 RUN jq -f /in/keycloak-realm-aws.jq /in/materialflow-realm.json > /materialflow-realm.json
