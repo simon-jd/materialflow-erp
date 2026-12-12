@@ -1,0 +1,58 @@
+{
+  "case" : "small-control",
+  "scheduler" : "before",
+  "postgres" : "17.11",
+  "clock" : "controlled",
+  "pollSeconds" : 30,
+  "fixture" : {
+    "healthyOrders" : 40,
+    "healthyReservations" : 80,
+    "badOrders" : 0,
+    "badReservations" : 0,
+    "oldest" : "2026-11-24T22:41:00Z"
+  },
+  "pollsToDrain" : 2,
+  "peakOldestSeconds" : 3627,
+  "creditFailuresByOrder" : { },
+  "creditFailures" : 0,
+  "retriesExcludingFirstAttempts" : 0,
+  "reconciliation" : {
+    "inventory_open_delta" : 0.000000,
+    "inventory_ledger_delta" : 0.000000,
+    "credit_ledger_delta" : 0.00,
+    "missing_order_credit" : 0.00,
+    "wrong_effect_count" : 0,
+    "duplicate_effect_keys" : 0,
+    "inventory_releases" : 80,
+    "credit_releases" : 40,
+    "expiry_events" : 40,
+    "expiry_audits" : 40,
+    "changed_bad_orders" : 0,
+    "inconsistent_lines" : 0
+  },
+  "batches" : [ {
+    "poll" : 1,
+    "at" : "2026-11-24T23:41:00Z",
+    "releasedOrders" : 25,
+    "releasedReservations" : 50,
+    "remainingOrders" : 15,
+    "remainingReservations" : 30,
+    "oldestBeforeSeconds" : 3600,
+    "oldestAfterSeconds" : 3597,
+    "creditFailures" : [ ],
+    "aborted" : false,
+    "quarantined" : 0
+  }, {
+    "poll" : 2,
+    "at" : "2026-11-24T23:41:30Z",
+    "releasedOrders" : 15,
+    "releasedReservations" : 30,
+    "remainingOrders" : 0,
+    "remainingReservations" : 0,
+    "oldestBeforeSeconds" : 3627,
+    "oldestAfterSeconds" : null,
+    "creditFailures" : [ ],
+    "aborted" : false,
+    "quarantined" : 0
+  } ]
+}

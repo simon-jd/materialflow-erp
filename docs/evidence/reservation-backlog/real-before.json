@@ -1,0 +1,72 @@
+{
+  "case" : "real",
+  "scheduler" : "before",
+  "postgres" : "17.11",
+  "clock" : "real fixed delay",
+  "pollSeconds" : 30,
+  "fixture" : {
+    "healthyOrders" : 40,
+    "healthyReservations" : 80,
+    "badOrders" : 14,
+    "badReservations" : 28,
+    "oldest" : "2026-12-12T07:30:49Z"
+  },
+  "pollsToDrain" : null,
+  "peakOldestSeconds" : 3663,
+  "creditFailuresByOrder" : {
+    "BAD-14" : 3
+  },
+  "creditFailures" : 3,
+  "retriesExcludingFirstAttempts" : 2,
+  "reconciliation" : {
+    "inventory_open_delta" : 0.000000,
+    "inventory_ledger_delta" : 0.000000,
+    "credit_ledger_delta" : 0.00,
+    "missing_order_credit" : 28.00,
+    "wrong_effect_count" : 0,
+    "duplicate_effect_keys" : 0,
+    "inventory_releases" : 0,
+    "credit_releases" : 0,
+    "expiry_events" : 0,
+    "expiry_audits" : 0,
+    "changed_bad_orders" : 0,
+    "inconsistent_lines" : 0
+  },
+  "batches" : [ {
+    "poll" : 1,
+    "at" : "2026-12-12T08:30:52.667882607Z",
+    "releasedOrders" : 0,
+    "releasedReservations" : 0,
+    "remainingOrders" : 40,
+    "remainingReservations" : 80,
+    "oldestBeforeSeconds" : 3603,
+    "oldestAfterSeconds" : 3603,
+    "creditFailures" : [ "BAD-14" ],
+    "aborted" : true,
+    "quarantined" : 0
+  }, {
+    "poll" : 2,
+    "at" : "2026-12-12T08:31:22.671772280Z",
+    "releasedOrders" : 0,
+    "releasedReservations" : 0,
+    "remainingOrders" : 40,
+    "remainingReservations" : 80,
+    "oldestBeforeSeconds" : 3633,
+    "oldestAfterSeconds" : 3633,
+    "creditFailures" : [ "BAD-14" ],
+    "aborted" : true,
+    "quarantined" : 0
+  }, {
+    "poll" : 3,
+    "at" : "2026-12-12T08:31:52.688053267Z",
+    "releasedOrders" : 0,
+    "releasedReservations" : 0,
+    "remainingOrders" : 40,
+    "remainingReservations" : 80,
+    "oldestBeforeSeconds" : 3663,
+    "oldestAfterSeconds" : 3663,
+    "creditFailures" : [ "BAD-14" ],
+    "aborted" : true,
+    "quarantined" : 0
+  } ]
+}
