@@ -1,0 +1,485 @@
+{
+ "note": "lab drill; n = 5 per type (baseline) and 3 per type (tuned); medians with min/max, no significance test",
+ "baseline": {
+  "run": "base1125b",
+  "reconciliation": {
+   "requests": 79726,
+   "acknowledged_2xx": 74792,
+   "client_failures": 4934,
+   "status_counts": {
+    "201": 74792,
+    "500": 4911,
+    "0": 23
+   },
+   "acked_without_matching_order": 0,
+   "acked_order_number_mismatch": 0,
+   "orders": 74800,
+   "completed_idempotency_keys": 74800,
+   "orders_equal_completed_keys": true,
+   "orders_without_idempotency_record": 0,
+   "orders_shared_by_two_keys": 0,
+   "duplicate_order_numbers": 0,
+   "ambiguous_client_failed_but_committed": 8,
+   "ambiguous_replay_returned_same_order": 8,
+   "failed_without_order_created_on_replay": 4926,
+   "outbox_events": 75400,
+   "outbox_published": 75400,
+   "outbox_by_status": {
+    "PUBLISHED": 75400
+   },
+   "outbox_fully_published": true,
+   "outbox_events_with_retries": 2,
+   "kafka_end_offset": 80327,
+   "outbox_published_in_kafka_window": [
+    80328,
+    80328
+   ],
+   "relay_duplicate_publishes": [
+    -1,
+    -1
+   ],
+   "inbox_rows": 75400,
+   "inbox_duplicates": 0,
+   "inbox_by_consumer": {
+    "erp-core-backorder-reallocation-v1": 75400
+   }
+  },
+  "all": {
+   "write_gap_ms": {
+    "n": 10,
+    "median": 51858.5,
+    "min": 31093,
+    "max": 72354
+   },
+   "db_unreachable_ms": {
+    "n": 10,
+    "median": 35548.5,
+    "min": 24422,
+    "max": 45750
+   },
+   "overhang_ms": {
+    "n": 10,
+    "median": 15742.0,
+    "min": 2777,
+    "max": 38718
+   },
+   "pool_recovery_ms": {
+    "n": 10,
+    "median": 69500.0,
+    "min": 44122,
+    "max": 88529
+   },
+   "pool_overhang_ms": {
+    "n": 10,
+    "median": 31378.0,
+    "min": 13345,
+    "max": 48579
+   },
+   "failed": {
+    "n": 10,
+    "median": 510.0,
+    "min": 274,
+    "max": 690
+   },
+   "outbox_drain_ms": {
+    "n": 10,
+    "median": 49326.0,
+    "min": 45004,
+    "max": 70841
+   },
+   "dns_change_ms": {
+    "n": 10,
+    "median": 45665.0,
+    "min": 26227,
+    "max": 67788
+   },
+   "ha_healthy_ms": {
+    "n": 10,
+    "median": 381863.0,
+    "min": 368313,
+    "max": 428360
+   },
+   "p99_after_ms": {
+    "n": 10,
+    "median": 73.5,
+    "min": 51,
+    "max": 198
+   }
+  },
+  "Forced": {
+   "write_gap_ms": {
+    "n": 5,
+    "median": 40694,
+    "min": 31093,
+    "max": 71598
+   },
+   "db_unreachable_ms": {
+    "n": 5,
+    "median": 35597,
+    "min": 27117,
+    "max": 43636
+   },
+   "overhang_ms": {
+    "n": 5,
+    "median": 4499,
+    "min": 2777,
+    "max": 27962
+   },
+   "pool_recovery_ms": {
+    "n": 5,
+    "median": 53824,
+    "min": 44122,
+    "max": 79765
+   },
+   "pool_overhang_ms": {
+    "n": 5,
+    "median": 18227,
+    "min": 13345,
+    "max": 36129
+   },
+   "failed": {
+    "n": 5,
+    "median": 376,
+    "min": 274,
+    "max": 676
+   },
+   "outbox_drain_ms": {
+    "n": 5,
+    "median": 47828,
+    "min": 47603,
+    "max": 50760
+   },
+   "dns_change_ms": {
+    "n": 5,
+    "median": 46828,
+    "min": 26227,
+    "max": 49760
+   },
+   "ha_healthy_ms": {
+    "n": 5,
+    "median": 381660,
+    "min": 368313,
+    "max": 400531
+   },
+   "p99_after_ms": {
+    "n": 5,
+    "median": 92,
+    "min": 51,
+    "max": 198
+   }
+  },
+  "Planned": {
+   "write_gap_ms": {
+    "n": 5,
+    "median": 62904,
+    "min": 34411,
+    "max": 72354
+   },
+   "db_unreachable_ms": {
+    "n": 5,
+    "median": 35500,
+    "min": 24422,
+    "max": 45750
+   },
+   "overhang_ms": {
+    "n": 5,
+    "median": 26604,
+    "min": 9989,
+    "max": 38718
+   },
+   "pool_recovery_ms": {
+    "n": 5,
+    "median": 71714,
+    "min": 48838,
+    "max": 88529
+   },
+   "pool_overhang_ms": {
+    "n": 5,
+    "median": 35032,
+    "min": 24416,
+    "max": 48579
+   },
+   "failed": {
+    "n": 5,
+    "median": 593,
+    "min": 306,
+    "max": 690
+   },
+   "outbox_drain_ms": {
+    "n": 5,
+    "median": 56360,
+    "min": 45004,
+    "max": 70841
+   },
+   "dns_change_ms": {
+    "n": 5,
+    "median": 44502,
+    "min": 36519,
+    "max": 67788
+   },
+   "ha_healthy_ms": {
+    "n": 5,
+    "median": 382066,
+    "min": 373074,
+    "max": 428360
+   },
+   "p99_after_ms": {
+    "n": 5,
+    "median": 66,
+    "min": 61,
+    "max": 147
+   }
+  },
+  "per_failover_overhang_ms": [
+   27962,
+   9989,
+   2777,
+   26604,
+   4499,
+   38718,
+   5394,
+   21495,
+   3976,
+   27404
+  ]
+ },
+ "tuned": {
+  "run": "tuned1125",
+  "reconciliation": {
+   "requests": 47718,
+   "acknowledged_2xx": 45397,
+   "client_failures": 2321,
+   "status_counts": {
+    "201": 45397,
+    "500": 2301,
+    "0": 20
+   },
+   "acked_without_matching_order": 0,
+   "acked_order_number_mismatch": 0,
+   "orders": 45397,
+   "completed_idempotency_keys": 45397,
+   "orders_equal_completed_keys": true,
+   "orders_without_idempotency_record": 0,
+   "orders_shared_by_two_keys": 0,
+   "duplicate_order_numbers": 0,
+   "ambiguous_client_failed_but_committed": 0,
+   "ambiguous_replay_returned_same_order": 0,
+   "failed_without_order_created_on_replay": 2321,
+   "outbox_events": 45397,
+   "outbox_published": 45397,
+   "outbox_by_status": {
+    "PUBLISHED": 45397
+   },
+   "outbox_fully_published": true,
+   "outbox_events_with_retries": 1,
+   "kafka_end_offset": 51494,
+   "outbox_published_in_kafka_window": [
+    51493,
+    51493
+   ],
+   "relay_duplicate_publishes": [
+    1,
+    1
+   ],
+   "inbox_rows": 45397,
+   "inbox_duplicates": 0,
+   "inbox_by_consumer": {
+    "erp-core-backorder-reallocation-v1": 45397
+   }
+  },
+  "all": {
+   "write_gap_ms": {
+    "n": 6,
+    "median": 43412.0,
+    "min": 32891,
+    "max": 51781
+   },
+   "db_unreachable_ms": {
+    "n": 6,
+    "median": 42523.0,
+    "min": 26138,
+    "max": 55449
+   },
+   "overhang_ms": {
+    "n": 6,
+    "median": -187.0,
+    "min": -4758,
+    "max": 9669
+   },
+   "pool_recovery_ms": {
+    "n": 6,
+    "median": 62822.5,
+    "min": 43089,
+    "max": 72770
+   },
+   "pool_overhang_ms": {
+    "n": 6,
+    "median": 15192.5,
+    "min": 8810,
+    "max": 39458
+   },
+   "failed": {
+    "n": 6,
+    "median": 387.5,
+    "min": 279,
+    "max": 474
+   },
+   "outbox_drain_ms": {
+    "n": 6,
+    "median": 61774.5,
+    "min": 49767,
+    "max": 77801
+   },
+   "dns_change_ms": {
+    "n": 6,
+    "median": 47252.0,
+    "min": 24619,
+    "max": 57674
+   },
+   "ha_healthy_ms": {
+    "n": 6,
+    "median": 364632.0,
+    "min": 358770,
+    "max": 381418
+   },
+   "p99_after_ms": {
+    "n": 6,
+    "median": 80.5,
+    "min": 61,
+    "max": 111
+   }
+  },
+  "Forced": {
+   "write_gap_ms": {
+    "n": 3,
+    "median": 46840,
+    "min": 32891,
+    "max": 51718
+   },
+   "db_unreachable_ms": {
+    "n": 3,
+    "median": 51598,
+    "min": 34378,
+    "max": 55449
+   },
+   "overhang_ms": {
+    "n": 3,
+    "median": -3731,
+    "min": -4758,
+    "max": -1487
+   },
+   "pool_recovery_ms": {
+    "n": 3,
+    "median": 60408,
+    "min": 50194,
+    "max": 67716
+   },
+   "pool_overhang_ms": {
+    "n": 3,
+    "median": 12267,
+    "min": 8810,
+    "max": 15816
+   },
+   "failed": {
+    "n": 3,
+    "median": 425,
+    "min": 279,
+    "max": 474
+   },
+   "outbox_drain_ms": {
+    "n": 3,
+    "median": 67409,
+    "min": 56140,
+    "max": 77801
+   },
+   "dns_change_ms": {
+    "n": 3,
+    "median": 50338,
+    "min": 44166,
+    "max": 57674
+   },
+   "ha_healthy_ms": {
+    "n": 3,
+    "median": 364334,
+    "min": 362779,
+    "max": 364930
+   },
+   "p99_after_ms": {
+    "n": 3,
+    "median": 92,
+    "min": 83,
+    "max": 111
+   }
+  },
+  "Planned": {
+   "write_gap_ms": {
+    "n": 3,
+    "median": 39984,
+    "min": 35807,
+    "max": 51781
+   },
+   "db_unreachable_ms": {
+    "n": 3,
+    "median": 33312,
+    "min": 26138,
+    "max": 50668
+   },
+   "overhang_ms": {
+    "n": 3,
+    "median": 6672,
+    "min": 1113,
+    "max": 9669
+   },
+   "pool_recovery_ms": {
+    "n": 3,
+    "median": 65237,
+    "min": 43089,
+    "max": 72770
+   },
+   "pool_overhang_ms": {
+    "n": 3,
+    "median": 16951,
+    "min": 14569,
+    "max": 39458
+   },
+   "failed": {
+    "n": 3,
+    "median": 350,
+    "min": 319,
+    "max": 474
+   },
+   "outbox_drain_ms": {
+    "n": 3,
+    "median": 51755,
+    "min": 49767,
+    "max": 74238
+   },
+   "dns_change_ms": {
+    "n": 3,
+    "median": 37059,
+    "min": 24619,
+    "max": 56180
+   },
+   "ha_healthy_ms": {
+    "n": 3,
+    "median": 376646,
+    "min": 358770,
+    "max": 381418
+   },
+   "p99_after_ms": {
+    "n": 3,
+    "median": 68,
+    "min": 61,
+    "max": 78
+   }
+  },
+  "per_failover_overhang_ms": [
+   -4758,
+   9669,
+   -1487,
+   1113,
+   -3731,
+   6672
+  ]
+ }
+}

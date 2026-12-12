@@ -1,7 +1,9 @@
 name: terraform
 
-# Static checks for deploy/terraform (aws and azure). Nothing here needs cloud credentials: init
-# skips the backend, `terraform test` uses mocked providers and tflint's deep (API) checks are off.
+# Static checks for deploy/terraform (aws, azure and the azure-pg-ha drill lab). Nothing here needs
+# cloud credentials: init skips the backend, `terraform test` uses mocked providers and tflint's deep
+# (API) checks are off. azure-pg-ha is a throwaway lab (public IP, SSH from one /32), so it gets the
+# validate job but not the Trivy scan.
 
 on:
   pull_request:
@@ -30,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stack: [aws, azure]
+        stack: [aws, azure, azure-pg-ha]
     defaults:
       run:
         working-directory: deploy/terraform/${{ matrix.stack }}

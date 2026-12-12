@@ -1,0 +1,95 @@
+# Write path only, for the Azure PostgreSQL Flexible Server HA failover drill. Runs on the lab VM
+# with project name mf-pgha. PostgreSQL is the managed server; connection settings come from
+# .env.pgha (git-ignored, written by setup-vm.sh) and the variant file (variant.env: a copy of baseline.env or tuned.env).
+name: mf-pgha
+
+x-app: &app
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: [no-new-privileges:true]
+  networks: [pgha]
+
+services:
+  redis:
+    image: redis:8.2.1-alpine
+    command: [redis-server, --appendonly, "yes", --maxmemory, 256mb, --maxmemory-policy, allkeys-lru]
+    healthcheck: {test: [CMD, redis-cli, ping], interval: 5s, timeout: 3s, retries: 20}
+    networks: [pgha]
+
+  kafka:
+    image: apache/kafka:4.1.2
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_HEAP_OPTS: -Xms512m -Xmx512m
+    healthcheck:
+      test: [CMD-SHELL, "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    networks: [pgha]
+
+  kafka-init:
+    image: apache/kafka:4.1.2
+    restart: "no"
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - |
+        for topic in materialflow.domain-events.v1 materialflow.domain-events.v1.DLQ materialflow.projection-dlq.v1; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 \
+            --create --if-not-exists --topic "$$topic" --partitions 1 --replication-factor 1
+        done
+    depends_on: {kafka: {condition: service_healthy}}
+    networks: [pgha]
+
+  erp-core:
+    <<: *app
+    image: acr-mf-erp-core:pgha
+    env_file: [.env.pgha, variant.env]
+    environment:
+      MATERIALFLOW_DB_URL: jdbc:postgresql://${PGHA_HOST}:5432/materialflow?sslmode=require&ApplicationName=erp-core${PGHA_JDBC_EXTRA:-}
+      MATERIALFLOW_DB_USER: mfadmin
+      MATERIALFLOW_REDIS_HOST: redis
+      MATERIALFLOW_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      MATERIALFLOW_KAFKA_CONSUMER_ENABLED: "true"
+      # Reservations expire after PT2H by default; a drill longer than that (the 2026-11-25 baseline
+      # ran ~2 h 15 min) would then release orders and add release events mid-run.
+      MATERIALFLOW_RESERVATION_EXPIRY_ENABLED: "false"
+      MATERIALFLOW_SECURITY_ENABLED: "false"
+      MANAGEMENT_TRACING_ENABLED: "false"
+      MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "0"
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      redis: {condition: service_healthy}
+      kafka-init: {condition: service_completed_successfully}
+
+  event-relay:
+    <<: *app
+    image: acr-mf-event-relay:pgha
+    env_file: [.env.pgha, variant.env]
+    environment:
+      POSTGRES_URL: jdbc:postgresql://${PGHA_HOST}:5432/materialflow?sslmode=require&ApplicationName=event-relay${PGHA_JDBC_EXTRA:-}
+      POSTGRES_USER: mfadmin
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      MANAGEMENT_TRACING_ENABLED: "false"
+      MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "0"
+    ports: ["127.0.0.1:8084:8084"]
+    depends_on:
+      kafka-init: {condition: service_completed_successfully}
+      erp-core: {condition: service_started}
+
+networks:
+  pgha:
+    driver: bridge

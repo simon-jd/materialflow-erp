@@ -1,0 +1,331 @@
+[
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Resolved/action",
+    "status": "Resolved",
+    "sub": "",
+    "time": "2026-11-26T01:39:33.5720611Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Succeeded",
+    "sub": "",
+    "time": "2026-11-26T01:35:38.572753Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Activated/action",
+    "status": "Active",
+    "sub": "",
+    "time": "2026-11-26T01:34:34.794777Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.Network/privateDnsZones/A/write",
+    "status": "Succeeded",
+    "sub": "OK",
+    "time": "2026-11-26T01:29:56.2825893Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.Network/privateDnsZones/A/write",
+    "status": "Started",
+    "sub": "",
+    "time": "2026-11-26T01:29:55.7043429Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Accepted",
+    "sub": "Accepted",
+    "time": "2026-11-26T01:29:36.475935Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Started",
+    "sub": "",
+    "time": "2026-11-26T01:29:36.335306Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Resolved/action",
+    "status": "Resolved",
+    "sub": "",
+    "time": "2026-11-26T01:26:32.5119841Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Succeeded",
+    "sub": "",
+    "time": "2026-11-26T01:23:24.0712173Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Activated/action",
+    "status": "Active",
+    "sub": "",
+    "time": "2026-11-26T01:21:32.4173141Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Updated/action",
+    "status": "Updated",
+    "sub": "",
+    "time": "2026-11-26T01:21:32.417Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.Network/privateDnsZones/A/write",
+    "status": "Succeeded",
+    "sub": "OK",
+    "time": "2026-11-26T01:16:51.2617738Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.Network/privateDnsZones/A/write",
+    "status": "Started",
+    "sub": "",
+    "time": "2026-11-26T01:16:50.1368105Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Accepted",
+    "sub": "Accepted",
+    "time": "2026-11-26T01:16:21.4422226Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Started",
+    "sub": "",
+    "time": "2026-11-26T01:16:21.3328518Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Resolved/action",
+    "status": "Resolved",
+    "sub": "",
+    "time": "2026-11-26T01:13:37.7296716Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Succeeded",
+    "sub": "",
+    "time": "2026-11-26T01:10:11.7640733Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Activated/action",
+    "status": "Active",
+    "sub": "",
+    "time": "2026-11-26T01:08:32.9873282Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.Network/privateDnsZones/A/write",
+    "status": "Succeeded",
+    "sub": "OK",
+    "time": "2026-11-26T01:03:39.6022963Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.Network/privateDnsZones/A/write",
+    "status": "Started",
+    "sub": "",
+    "time": "2026-11-26T01:03:39.133551Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Accepted",
+    "sub": "Accepted",
+    "time": "2026-11-26T01:03:08.1419784Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Started",
+    "sub": "",
+    "time": "2026-11-26T01:03:08.0013479Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Resolved/action",
+    "status": "Resolved",
+    "sub": "",
+    "time": "2026-11-26T01:00:32.0212285Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Succeeded",
+    "sub": "",
+    "time": "2026-11-26T00:56:59.9047564Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Activated/action",
+    "status": "Active",
+    "sub": "",
+    "time": "2026-11-26T00:55:32.6239116Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Updated/action",
+    "status": "Updated",
+    "sub": "",
+    "time": "2026-11-26T00:55:32.623Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.Network/privateDnsZones/A/write",
+    "status": "Succeeded",
+    "sub": "OK",
+    "time": "2026-11-26T00:50:23.7878589Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.Network/privateDnsZones/A/write",
+    "status": "Started",
+    "sub": "",
+    "time": "2026-11-26T00:50:23.2409889Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Accepted",
+    "sub": "Accepted",
+    "time": "2026-11-26T00:49:55.8886357Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Started",
+    "sub": "",
+    "time": "2026-11-26T00:49:55.669881Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Resolved/action",
+    "status": "Resolved",
+    "sub": "",
+    "time": "2026-11-26T00:46:31.902346Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Succeeded",
+    "sub": "",
+    "time": "2026-11-26T00:43:45.2269749Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Activated/action",
+    "status": "Active",
+    "sub": "",
+    "time": "2026-11-26T00:41:30.5103389Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Activated/action",
+    "status": "Active",
+    "sub": "",
+    "time": "2026-11-26T00:40:22.1646628Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Updated/action",
+    "status": "Updated",
+    "sub": "",
+    "time": "2026-11-26T00:40:22.164Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.Network/privateDnsZones/A/write",
+    "status": "Succeeded",
+    "sub": "OK",
+    "time": "2026-11-26T00:37:06.1149609Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.Network/privateDnsZones/A/write",
+    "status": "Started",
+    "sub": "",
+    "time": "2026-11-26T00:37:05.630588Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Accepted",
+    "sub": "Accepted",
+    "time": "2026-11-26T00:36:41.6476216Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Started",
+    "sub": "",
+    "time": "2026-11-26T00:36:41.5382423Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Resolved/action",
+    "status": "Resolved",
+    "sub": "",
+    "time": "2026-11-26T00:32:36.9044901Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Succeeded",
+    "sub": "",
+    "time": "2026-11-26T00:30:32.6752689Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Activated/action",
+    "status": "Active",
+    "sub": "",
+    "time": "2026-11-26T00:27:31.0285263Z"
+  },
+  {
+    "caller": true,
+    "op": "Microsoft.Resourcehealth/healthevent/Updated/action",
+    "status": "Updated",
+    "sub": "",
+    "time": "2026-11-26T00:27:31.028Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.Network/privateDnsZones/A/write",
+    "status": "Succeeded",
+    "sub": "OK",
+    "time": "2026-11-26T00:22:53.9888372Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.Network/privateDnsZones/A/write",
+    "status": "Started",
+    "sub": "",
+    "time": "2026-11-26T00:22:53.504484Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Accepted",
+    "sub": "Accepted",
+    "time": "2026-11-26T00:22:30.0610266Z"
+  },
+  {
+    "caller": false,
+    "op": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
+    "status": "Started",
+    "sub": "",
+    "time": "2026-11-26T00:22:29.9516526Z"
+  }
+]

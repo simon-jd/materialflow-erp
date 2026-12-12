@@ -1,0 +1,989 @@
+{
+  "failovers": [
+    {
+      "k": 1,
+      "type": "Forced",
+      "variant": "baseline",
+      "rc": 0,
+      "az_command_ms": 425614,
+      "wait_healthy_before_s": 1,
+      "zone_before": "2",
+      "zone_after": "1",
+      "write_gap_ms": 71598,
+      "write_gap_starts_at_ms": 5931,
+      "write_gap_ends_at_ms": 77529,
+      "requests_in_window": 6957,
+      "failed": 676,
+      "errors": {
+        "500:": 676
+      },
+      "first_failure_ms": 6002,
+      "fail_window_ms": 67600,
+      "p50_before_ms": 28,
+      "p99_before_ms": 55,
+      "p50_after_ms": 25,
+      "p99_after_ms": 66,
+      "pool_recovery_ms": 79765,
+      "hikari_timeouts_added": 676.0,
+      "outbox_backlog_pre_max": 5,
+      "outbox_backlog_peak": 5,
+      "outbox_backlog_formed": false,
+      "outbox_drain_ms": null,
+      "outbox_drain_after_db_ok_ms": null,
+      "db_unreachable_ms": 43636,
+      "db_first_error_ms": 7124,
+      "db_ok_ms": 50760,
+      "app_after_db_ok_ms": 26769,
+      "pool_after_db_ok_ms": 29005,
+      "dns_change_ms": 49760,
+      "server_addr_change_ms": 50760,
+      "server_ready_ms": 381660,
+      "first_healthy_ms": 381660,
+      "ha_healthy_ms": 381660,
+      "server_state_sequence_s": [
+        [
+          3,
+          "Ready/Healthy"
+        ],
+        [
+          9,
+          "Updating/FailingOver"
+        ],
+        [
+          99,
+          "Updating/RecreatingStandby"
+        ],
+        [
+          382,
+          "Ready/Healthy"
+        ]
+      ],
+      "activity_restart_started_ms": null,
+      "activity_restart_succeeded_ms": null,
+      "activity_dns_write_started_ms": null,
+      "activity_dns_written_ms": null,
+      "activity_restart_found": false,
+      "snapshot_outbox_not_published": 4,
+      "snapshot_orders_eq_completed_keys": true,
+      "snapshot_unreserved_orders": 0.0
+    },
+    {
+      "k": 2,
+      "type": "Planned",
+      "variant": "baseline",
+      "rc": 0,
+      "az_command_ms": 425202,
+      "wait_healthy_before_s": 1,
+      "zone_before": "1",
+      "zone_after": "2",
+      "write_gap_ms": 34411,
+      "write_gap_starts_at_ms": 12374,
+      "write_gap_ends_at_ms": 46785,
+      "requests_in_window": 6952,
+      "failed": 306,
+      "errors": {
+        "500:": 291,
+        "TimeoutError": 15
+      },
+      "first_failure_ms": 12454,
+      "fail_window_ms": 30600,
+      "p50_before_ms": 22,
+      "p99_before_ms": 33,
+      "p50_after_ms": 28,
+      "p99_after_ms": 147,
+      "pool_recovery_ms": 48838,
+      "hikari_timeouts_added": 288.0,
+      "outbox_backlog_pre_max": 5,
+      "outbox_backlog_peak": 180,
+      "outbox_backlog_formed": true,
+      "outbox_drain_ms": 70841,
+      "outbox_drain_after_db_ok_ms": 24003,
+      "db_unreachable_ms": 24422,
+      "db_first_error_ms": 22416,
+      "db_ok_ms": 46838,
+      "app_after_db_ok_ms": -53,
+      "pool_after_db_ok_ms": 2000,
+      "dns_change_ms": 36519,
+      "server_addr_change_ms": 46838,
+      "server_ready_ms": 382066,
+      "first_healthy_ms": 382066,
+      "ha_healthy_ms": 382066,
+      "server_state_sequence_s": [
+        [
+          2,
+          "Ready/Healthy"
+        ],
+        [
+          19,
+          "Updating/FailingOver"
+        ],
+        [
+          84,
+          "Updating/RecreatingStandby"
+        ],
+        [
+          382,
+          "Ready/Healthy"
+        ]
+      ],
+      "activity_restart_started_ms": null,
+      "activity_restart_succeeded_ms": null,
+      "activity_dns_write_started_ms": null,
+      "activity_dns_written_ms": null,
+      "activity_restart_found": false,
+      "snapshot_outbox_not_published": 1,
+      "snapshot_orders_eq_completed_keys": true,
+      "snapshot_unreserved_orders": 0.0
+    },
+    {
+      "k": 3,
+      "type": "Forced",
+      "variant": "baseline",
+      "rc": 0,
+      "az_command_ms": 424938,
+      "wait_healthy_before_s": 1,
+      "zone_before": "2",
+      "zone_after": "1",
+      "write_gap_ms": 36189,
+      "write_gap_starts_at_ms": 8170,
+      "write_gap_ends_at_ms": 44359,
+      "requests_in_window": 6949,
+      "failed": 328,
+      "errors": {
+        "500:": 328
+      },
+      "first_failure_ms": 8239,
+      "fail_window_ms": 32800,
+      "p50_before_ms": 26,
+      "p99_before_ms": 54,
+      "p50_after_ms": 24,
+      "p99_after_ms": 198,
+      "pool_recovery_ms": 46757,
+      "hikari_timeouts_added": 327.0,
+      "outbox_backlog_pre_max": 5,
+      "outbox_backlog_peak": 22,
+      "outbox_backlog_formed": true,
+      "outbox_drain_ms": 47757,
+      "outbox_drain_after_db_ok_ms": 5120,
+      "db_unreachable_ms": 33412,
+      "db_first_error_ms": 9225,
+      "db_ok_ms": 42637,
+      "app_after_db_ok_ms": 1722,
+      "pool_after_db_ok_ms": 4120,
+      "dns_change_ms": 26227,
+      "server_addr_change_ms": 42637,
+      "server_ready_ms": 116009,
+      "first_healthy_ms": 116009,
+      "ha_healthy_ms": 400531,
+      "server_state_sequence_s": [
+        [
+          5,
+          "Ready/Healthy"
+        ],
+        [
+          11,
+          "Updating/FailingOver"
+        ],
+        [
+          116,
+          "Ready/Healthy"
+        ],
+        [
+          122,
+          "Updating/RecreatingStandby"
+        ],
+        [
+          401,
+          "Ready/Healthy"
+        ]
+      ],
+      "activity_restart_started_ms": null,
+      "activity_restart_succeeded_ms": null,
+      "activity_dns_write_started_ms": null,
+      "activity_dns_written_ms": null,
+      "activity_restart_found": false,
+      "snapshot_outbox_not_published": 2,
+      "snapshot_orders_eq_completed_keys": true,
+      "snapshot_unreserved_orders": 0.0
+    },
+    {
+      "k": 4,
+      "type": "Planned",
+      "variant": "baseline",
+      "rc": 0,
+      "az_command_ms": 485897,
+      "wait_healthy_before_s": 0,
+      "zone_before": "1",
+      "zone_after": "2",
+      "write_gap_ms": 72354,
+      "write_gap_starts_at_ms": 14644,
+      "write_gap_ends_at_ms": 86998,
+      "requests_in_window": 7559,
+      "failed": 690,
+      "errors": {
+        "500:": 690
+      },
+      "first_failure_ms": 14723,
+      "fail_window_ms": 69100,
+      "p50_before_ms": 21,
+      "p99_before_ms": 36,
+      "p50_after_ms": 28,
+      "p99_after_ms": 81,
+      "pool_recovery_ms": 88529,
+      "hikari_timeouts_added": 672.0,
+      "outbox_backlog_pre_max": 5,
+      "outbox_backlog_peak": 5,
+      "outbox_backlog_formed": false,
+      "outbox_drain_ms": null,
+      "outbox_drain_after_db_ok_ms": null,
+      "db_unreachable_ms": 45750,
+      "db_first_error_ms": 22038,
+      "db_ok_ms": 67788,
+      "app_after_db_ok_ms": 19210,
+      "pool_after_db_ok_ms": 20741,
+      "dns_change_ms": 67788,
+      "server_addr_change_ms": 67788,
+      "server_ready_ms": 122121,
+      "first_healthy_ms": 122121,
+      "ha_healthy_ms": 428360,
+      "server_state_sequence_s": [
+        [
+          4,
+          "Ready/Healthy"
+        ],
+        [
+          22,
+          "Updating/FailingOver"
+        ],
+        [
+          122,
+          "Ready/Healthy"
+        ],
+        [
+          128,
+          "Updating/RecreatingStandby"
+        ],
+        [
+          428,
+          "Ready/Healthy"
+        ]
+      ],
+      "activity_restart_started_ms": null,
+      "activity_restart_succeeded_ms": null,
+      "activity_dns_write_started_ms": null,
+      "activity_dns_written_ms": null,
+      "activity_restart_found": false,
+      "snapshot_outbox_not_published": 3,
+      "snapshot_orders_eq_completed_keys": true,
+      "snapshot_unreserved_orders": 0.0
+    },
+    {
+      "k": 5,
+      "type": "Forced",
+      "variant": "baseline",
+      "rc": 0,
+      "az_command_ms": 424328,
+      "wait_healthy_before_s": 1,
+      "zone_before": "2",
+      "zone_after": "1",
+      "write_gap_ms": 40694,
+      "write_gap_starts_at_ms": 9950,
+      "write_gap_ends_at_ms": 50644,
+      "requests_in_window": 6944,
+      "failed": 428,
+      "errors": {
+        "500:": 420,
+        "TimeoutError": 8
+      },
+      "first_failure_ms": 10020,
+      "fail_window_ms": 53400,
+      "p50_before_ms": 25,
+      "p99_before_ms": 50,
+      "p50_after_ms": 26,
+      "p99_after_ms": 51,
+      "pool_recovery_ms": 68468,
+      "hikari_timeouts_added": 420.0,
+      "outbox_backlog_pre_max": 5,
+      "outbox_backlog_peak": 4,
+      "outbox_backlog_formed": false,
+      "outbox_drain_ms": null,
+      "outbox_drain_after_db_ok_ms": null,
+      "db_unreachable_ms": 36195,
+      "db_first_error_ms": 11633,
+      "db_ok_ms": 47828,
+      "app_after_db_ok_ms": 2816,
+      "pool_after_db_ok_ms": 20640,
+      "dns_change_ms": 46828,
+      "server_addr_change_ms": 47828,
+      "server_ready_ms": 90894,
+      "first_healthy_ms": 90894,
+      "ha_healthy_ms": 393527,
+      "server_state_sequence_s": [
+        [
+          1,
+          "Ready/Healthy"
+        ],
+        [
+          17,
+          "Updating/FailingOver"
+        ],
+        [
+          91,
+          "Ready/Healthy"
+        ],
+        [
+          97,
+          "Updating/RecreatingStandby"
+        ],
+        [
+          394,
+          "Ready/Healthy"
+        ]
+      ],
+      "activity_restart_started_ms": 804,
+      "activity_restart_succeeded_ms": 424213,
+      "activity_dns_write_started_ms": 24638,
+      "activity_dns_written_ms": 25138,
+      "activity_restart_found": true,
+      "snapshot_outbox_not_published": 5,
+      "snapshot_orders_eq_completed_keys": true,
+      "snapshot_unreserved_orders": 0.0
+    },
+    {
+      "k": 6,
+      "type": "Planned",
+      "variant": "baseline",
+      "rc": 0,
+      "az_command_ms": 426833,
+      "wait_healthy_before_s": 1,
+      "zone_before": "1",
+      "zone_after": "2",
+      "write_gap_ms": 70724,
+      "write_gap_starts_at_ms": 7593,
+      "write_gap_ends_at_ms": 78317,
+      "requests_in_window": 6968,
+      "failed": 671,
+      "errors": {
+        "500:": 671
+      },
+      "first_failure_ms": 7663,
+      "fail_window_ms": 67100,
+      "p50_before_ms": 26,
+      "p99_before_ms": 50,
+      "p50_after_ms": 27,
+      "p99_after_ms": 65,
+      "pool_recovery_ms": 80585,
+      "hikari_timeouts_added": 653.0,
+      "outbox_backlog_pre_max": 6,
+      "outbox_backlog_peak": 3,
+      "outbox_backlog_formed": false,
+      "outbox_drain_ms": null,
+      "outbox_drain_after_db_ok_ms": null,
+      "db_unreachable_ms": 32006,
+      "db_first_error_ms": 12998,
+      "db_ok_ms": 45004,
+      "app_after_db_ok_ms": 33313,
+      "pool_after_db_ok_ms": 35581,
+      "dns_change_ms": 44004,
+      "server_addr_change_ms": 45004,
+      "server_ready_ms": 87087,
+      "first_healthy_ms": 87087,
+      "ha_healthy_ms": 373074,
+      "server_state_sequence_s": [
+        [
+          5,
+          "Ready/Healthy"
+        ],
+        [
+          11,
+          "Updating/FailingOver"
+        ],
+        [
+          87,
+          "Ready/Healthy"
+        ],
+        [
+          93,
+          "Updating/RecreatingStandby"
+        ],
+        [
+          373,
+          "Ready/Healthy"
+        ]
+      ],
+      "activity_restart_started_ms": 942,
+      "activity_restart_succeeded_ms": 423421,
+      "activity_dns_write_started_ms": 21821,
+      "activity_dns_written_ms": 22275,
+      "activity_restart_found": true,
+      "snapshot_outbox_not_published": 2,
+      "snapshot_orders_eq_completed_keys": true,
+      "snapshot_unreserved_orders": 0.0
+    },
+    {
+      "k": 7,
+      "type": "Forced",
+      "variant": "baseline",
+      "rc": 0,
+      "az_command_ms": 424438,
+      "wait_healthy_before_s": 0,
+      "zone_before": "2",
+      "zone_after": "1",
+      "write_gap_ms": 40991,
+      "write_gap_starts_at_ms": 10922,
+      "write_gap_ends_at_ms": 51913,
+      "requests_in_window": 6944,
+      "failed": 376,
+      "errors": {
+        "500:": 376
+      },
+      "first_failure_ms": 10987,
+      "fail_window_ms": 38000,
+      "p50_before_ms": 25,
+      "p99_before_ms": 54,
+      "p50_after_ms": 25,
+      "p99_after_ms": 100,
+      "pool_recovery_ms": 53824,
+      "hikari_timeouts_added": 375.0,
+      "outbox_backlog_pre_max": 5,
+      "outbox_backlog_peak": 4,
+      "outbox_backlog_formed": false,
+      "outbox_drain_ms": null,
+      "outbox_drain_after_db_ok_ms": null,
+      "db_unreachable_ms": 35597,
+      "db_first_error_ms": 12006,
+      "db_ok_ms": 47603,
+      "app_after_db_ok_ms": 4310,
+      "pool_after_db_ok_ms": 6221,
+      "dns_change_ms": 47603,
+      "server_addr_change_ms": 47603,
+      "server_ready_ms": 78243,
+      "first_healthy_ms": 78243,
+      "ha_healthy_ms": 368313,
+      "server_state_sequence_s": [
+        [
+          1,
+          "Ready/Healthy"
+        ],
+        [
+          19,
+          "Updating/FailingOver"
+        ],
+        [
+          78,
+          "Ready/Healthy"
+        ],
+        [
+          84,
+          "Updating/RecreatingStandby"
+        ],
+        [
+          368,
+          "Ready/Healthy"
+        ]
+      ],
+      "activity_restart_started_ms": 922,
+      "activity_restart_succeeded_ms": 424085,
+      "activity_dns_write_started_ms": 26609,
+      "activity_dns_written_ms": 27094,
+      "activity_restart_found": true,
+      "snapshot_outbox_not_published": 5,
+      "snapshot_orders_eq_completed_keys": true,
+      "snapshot_unreserved_orders": 0.0
+    },
+    {
+      "k": 8,
+      "type": "Planned",
+      "variant": "baseline",
+      "rc": 0,
+      "az_command_ms": 424817,
+      "wait_healthy_before_s": 1,
+      "zone_before": "1",
+      "zone_after": "2",
+      "write_gap_ms": 62726,
+      "write_gap_starts_at_ms": 7024,
+      "write_gap_ends_at_ms": 69750,
+      "requests_in_window": 6949,
+      "failed": 593,
+      "errors": {
+        "500:": 593
+      },
+      "first_failure_ms": 7101,
+      "fail_window_ms": 59300,
+      "p50_before_ms": 22,
+      "p99_before_ms": 37,
+      "p50_after_ms": 29,
+      "p99_after_ms": 66,
+      "pool_recovery_ms": 71714,
+      "hikari_timeouts_added": 578.0,
+      "outbox_backlog_pre_max": 5,
+      "outbox_backlog_peak": 4,
+      "outbox_backlog_formed": false,
+      "outbox_drain_ms": null,
+      "outbox_drain_after_db_ok_ms": null,
+      "db_unreachable_ms": 41231,
+      "db_first_error_ms": 15129,
+      "db_ok_ms": 56360,
+      "app_after_db_ok_ms": 13390,
+      "pool_after_db_ok_ms": 15354,
+      "dns_change_ms": 51335,
+      "server_addr_change_ms": 56360,
+      "server_ready_ms": 76614,
+      "first_healthy_ms": 76614,
+      "ha_healthy_ms": 380293,
+      "server_state_sequence_s": [
+        [
+          3,
+          "Ready/Healthy"
+        ],
+        [
+          15,
+          "Updating/FailingOver"
+        ],
+        [
+          77,
+          "Ready/Healthy"
+        ],
+        [
+          82,
+          "Updating/RecreatingStandby"
+        ],
+        [
+          380,
+          "Ready/Healthy"
+        ]
+      ],
+      "activity_restart_started_ms": 1154,
+      "activity_restart_succeeded_ms": 424024,
+      "activity_dns_write_started_ms": 24869,
+      "activity_dns_written_ms": 25369,
+      "activity_restart_found": true,
+      "snapshot_outbox_not_published": 1,
+      "snapshot_orders_eq_completed_keys": true,
+      "snapshot_unreserved_orders": 0.0
+    },
+    {
+      "k": 9,
+      "type": "Forced",
+      "variant": "baseline",
+      "rc": 0,
+      "az_command_ms": 425493,
+      "wait_healthy_before_s": 1,
+      "zone_before": "2",
+      "zone_after": "1",
+      "write_gap_ms": 31093,
+      "write_gap_starts_at_ms": 12020,
+      "write_gap_ends_at_ms": 43113,
+      "requests_in_window": 6955,
+      "failed": 274,
+      "errors": {
+        "500:": 274
+      },
+      "first_failure_ms": 12089,
+      "fail_window_ms": 27398,
+      "p50_before_ms": 28,
+      "p99_before_ms": 53,
+      "p50_after_ms": 29,
+      "p99_after_ms": 92,
+      "pool_recovery_ms": 44122,
+      "hikari_timeouts_added": 274.0,
+      "outbox_backlog_pre_max": 5,
+      "outbox_backlog_peak": 13,
+      "outbox_backlog_formed": true,
+      "outbox_drain_ms": 49122,
+      "outbox_drain_after_db_ok_ms": 9910,
+      "db_unreachable_ms": 27117,
+      "db_first_error_ms": 12095,
+      "db_ok_ms": 39212,
+      "app_after_db_ok_ms": 3901,
+      "pool_after_db_ok_ms": 4910,
+      "dns_change_ms": 35098,
+      "server_addr_change_ms": 39212,
+      "server_ready_ms": 81226,
+      "first_healthy_ms": 81226,
+      "ha_healthy_ms": 369685,
+      "server_state_sequence_s": [
+        [
+          5,
+          "Ready/Healthy"
+        ],
+        [
+          17,
+          "Updating/FailingOver"
+        ],
+        [
+          81,
+          "Ready/Healthy"
+        ],
+        [
+          87,
+          "Updating/RecreatingStandby"
+        ],
+        [
+          370,
+          "Ready/Healthy"
+        ]
+      ],
+      "activity_restart_started_ms": 1016,
+      "activity_restart_succeeded_ms": 422796,
+      "activity_dns_write_started_ms": 26881,
+      "activity_dns_written_ms": 27349,
+      "activity_restart_found": true,
+      "snapshot_outbox_not_published": 0,
+      "snapshot_orders_eq_completed_keys": true,
+      "snapshot_unreserved_orders": 0.0
+    },
+    {
+      "k": 10,
+      "type": "Planned",
+      "variant": "baseline",
+      "rc": 0,
+      "az_command_ms": 426518,
+      "wait_healthy_before_s": 1,
+      "zone_before": "1",
+      "zone_after": "2",
+      "write_gap_ms": 62904,
+      "write_gap_starts_at_ms": 6018,
+      "write_gap_ends_at_ms": 68922,
+      "requests_in_window": 6965,
+      "failed": 592,
+      "errors": {
+        "500:": 592
+      },
+      "first_failure_ms": 6089,
+      "fail_window_ms": 59200,
+      "p50_before_ms": 24,
+      "p99_before_ms": 47,
+      "p50_after_ms": 28,
+      "p99_after_ms": 61,
+      "pool_recovery_ms": 70532,
+      "hikari_timeouts_added": 577.0,
+      "outbox_backlog_pre_max": 13,
+      "outbox_backlog_peak": 4,
+      "outbox_backlog_formed": false,
+      "outbox_drain_ms": null,
+      "outbox_drain_after_db_ok_ms": null,
+      "db_unreachable_ms": 35500,
+      "db_first_error_ms": 14030,
+      "db_ok_ms": 49530,
+      "app_after_db_ok_ms": 19392,
+      "pool_after_db_ok_ms": 21002,
+      "dns_change_ms": 44502,
+      "server_addr_change_ms": 49530,
+      "server_ready_ms": 98997,
+      "first_healthy_ms": 98997,
+      "ha_healthy_ms": 387997,
+      "server_state_sequence_s": [
+        [
+          3,
+          "Ready/Healthy"
+        ],
+        [
+          15,
+          "Updating/FailingOver"
+        ],
+        [
+          99,
+          "Ready/Healthy"
+        ],
+        [
+          110,
+          "Updating/RecreatingStandby"
+        ],
+        [
+          388,
+          "Ready/Healthy"
+        ]
+      ],
+      "activity_restart_started_ms": 1045,
+      "activity_restart_succeeded_ms": 426151,
+      "activity_dns_write_started_ms": 23110,
+      "activity_dns_written_ms": 23610,
+      "activity_restart_found": true,
+      "snapshot_outbox_not_published": 3,
+      "snapshot_orders_eq_completed_keys": true,
+      "snapshot_unreserved_orders": 550.0
+    }
+  ],
+  "reconciliation": {
+    "reconcile_source": "reconcile-final.json",
+    "requests": 79726,
+    "acknowledged_2xx": 74792,
+    "client_failures": 4934,
+    "status_counts": {
+      "201": 74792,
+      "500": 4911,
+      "0": 23
+    },
+    "acked_without_matching_order": 0,
+    "acked_order_number_mismatch": 0,
+    "orders": 74800,
+    "completed_idempotency_keys": 74800,
+    "orders_equal_completed_keys": true,
+    "orders_without_idempotency_record": 0,
+    "orders_shared_by_two_keys": 0,
+    "duplicate_order_numbers": 0,
+    "ambiguous_client_failed_but_committed": 8,
+    "ambiguous_detail": [
+      {
+        "key": "base1125b-33966",
+        "failover": 5,
+        "s": 0,
+        "e": "TimeoutError",
+        "ms": 10010,
+        "sent_after_t0_ms": 52720,
+        "reason": "client-timeout"
+      },
+      {
+        "key": "base1125b-33968",
+        "failover": 5,
+        "s": 0,
+        "e": "TimeoutError",
+        "ms": 10010,
+        "sent_after_t0_ms": 52920,
+        "reason": "client-timeout"
+      },
+      {
+        "key": "base1125b-33969",
+        "failover": 5,
+        "s": 0,
+        "e": "TimeoutError",
+        "ms": 10010,
+        "sent_after_t0_ms": 53020,
+        "reason": "client-timeout"
+      },
+      {
+        "key": "base1125b-33980",
+        "failover": 5,
+        "s": 0,
+        "e": "TimeoutError",
+        "ms": 10005,
+        "sent_after_t0_ms": 54120,
+        "reason": "client-timeout"
+      },
+      {
+        "key": "base1125b-33982",
+        "failover": 5,
+        "s": 0,
+        "e": "TimeoutError",
+        "ms": 10006,
+        "sent_after_t0_ms": 54320,
+        "reason": "client-timeout"
+      },
+      {
+        "key": "base1125b-33984",
+        "failover": 5,
+        "s": 0,
+        "e": "TimeoutError",
+        "ms": 10010,
+        "sent_after_t0_ms": 54520,
+        "reason": "client-timeout"
+      },
+      {
+        "key": "base1125b-33985",
+        "failover": 5,
+        "s": 0,
+        "e": "TimeoutError",
+        "ms": 10010,
+        "sent_after_t0_ms": 54620,
+        "reason": "client-timeout"
+      },
+      {
+        "key": "base1125b-33998",
+        "failover": 5,
+        "s": 0,
+        "e": "TimeoutError",
+        "ms": 10005,
+        "sent_after_t0_ms": 55920,
+        "reason": "client-timeout"
+      }
+    ],
+    "ambiguous_by_reason": {
+      "client-timeout": 8
+    },
+    "failed_and_ambiguous_by_failover": {
+      "1": {
+        "failed": 676,
+        "ambiguous": 0
+      },
+      "2": {
+        "failed": 306,
+        "ambiguous": 0
+      },
+      "3": {
+        "failed": 328,
+        "ambiguous": 0
+      },
+      "4": {
+        "failed": 690,
+        "ambiguous": 0
+      },
+      "5": {
+        "failed": 428,
+        "ambiguous": 8
+      },
+      "6": {
+        "failed": 671,
+        "ambiguous": 0
+      },
+      "7": {
+        "failed": 376,
+        "ambiguous": 0
+      },
+      "8": {
+        "failed": 593,
+        "ambiguous": 0
+      },
+      "9": {
+        "failed": 274,
+        "ambiguous": 0
+      },
+      "10": {
+        "failed": 592,
+        "ambiguous": 0
+      }
+    },
+    "ambiguous_replay_returned_same_order": 8,
+    "failed_without_order_created_on_replay": 4926,
+    "reserved": 74200.0,
+    "unreserved_orders": 600.0,
+    "reserved_equals_orders": false,
+    "outbox_events": 75400,
+    "outbox_published": 75400,
+    "outbox_by_status": {
+      "PUBLISHED": 75400
+    },
+    "outbox_fully_published": true,
+    "outbox_events_with_retries": 2,
+    "kafka_end_offset": 80327,
+    "outbox_published_in_kafka_window": [
+      80328,
+      80328
+    ],
+    "relay_duplicate_publishes": [
+      -1,
+      -1
+    ],
+    "inbox_rows": 75400,
+    "inbox_duplicates": 0,
+    "inbox_by_consumer": {
+      "erp-core-backorder-reallocation-v1": 75400
+    },
+    "kafka_committed_offsets_by_group": null,
+    "kafka_consumer_lag_by_group": null
+  },
+  "activity_log_events": 50,
+  "activity_log_first_event_ms": 1795646684431,
+  "aggregate_forced": {
+    "write_gap_ms": {
+      "n": 5,
+      "min": 31093,
+      "median": 40694,
+      "max": 71598
+    },
+    "fail_window_ms": {
+      "n": 5,
+      "min": 27398,
+      "median": 38000,
+      "max": 67600
+    },
+    "failed": {
+      "n": 5,
+      "min": 274,
+      "median": 376,
+      "max": 676
+    },
+    "pool_recovery_ms": {
+      "n": 5,
+      "min": 44122,
+      "median": 53824,
+      "max": 79765
+    },
+    "outbox_drain_ms": {
+      "n": 2,
+      "min": 47757,
+      "median": 48439.5,
+      "max": 49122
+    },
+    "app_after_db_ok_ms": {
+      "n": 5,
+      "min": 1722,
+      "median": 3901,
+      "max": 26769
+    },
+    "pool_after_db_ok_ms": {
+      "n": 5,
+      "min": 4120,
+      "median": 6221,
+      "max": 29005
+    },
+    "az_command_ms": {
+      "n": 5,
+      "min": 424328,
+      "median": 424938,
+      "max": 425614
+    },
+    "p99_after_ms": {
+      "n": 5,
+      "min": 51,
+      "median": 92,
+      "max": 198
+    }
+  },
+  "aggregate_planned": {
+    "write_gap_ms": {
+      "n": 5,
+      "min": 34411,
+      "median": 62904,
+      "max": 72354
+    },
+    "fail_window_ms": {
+      "n": 5,
+      "min": 30600,
+      "median": 59300,
+      "max": 69100
+    },
+    "failed": {
+      "n": 5,
+      "min": 306,
+      "median": 593,
+      "max": 690
+    },
+    "pool_recovery_ms": {
+      "n": 5,
+      "min": 48838,
+      "median": 71714,
+      "max": 88529
+    },
+    "outbox_drain_ms": {
+      "n": 1,
+      "min": 70841,
+      "median": 70841,
+      "max": 70841
+    },
+    "app_after_db_ok_ms": {
+      "n": 5,
+      "min": -53,
+      "median": 19210,
+      "max": 33313
+    },
+    "pool_after_db_ok_ms": {
+      "n": 5,
+      "min": 2000,
+      "median": 20741,
+      "max": 35581
+    },
+    "az_command_ms": {
+      "n": 5,
+      "min": 424817,
+      "median": 426518,
+      "max": 485897
+    },
+    "p99_after_ms": {
+      "n": 5,
+      "min": 61,
+      "median": 66,
+      "max": 147
+    }
+  }
+}

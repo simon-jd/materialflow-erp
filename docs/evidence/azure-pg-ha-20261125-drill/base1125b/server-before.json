@@ -1,0 +1,10 @@
+{
+  "ha": "Healthy",
+  "location": "Central US",
+  "mode": "ZoneRedundant",
+  "sku": "Standard_D2ds_v4",
+  "standbyZone": "1",
+  "state": "Ready",
+  "version": "17",
+  "zone": "2"
+}

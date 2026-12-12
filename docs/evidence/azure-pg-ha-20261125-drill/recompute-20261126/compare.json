@@ -1,0 +1,808 @@
+{
+ "baseline": {
+  "run": "base1125b",
+  "reconciliation": {
+   "reconcile_source": "reconcile-final.json",
+   "requests": 79726,
+   "acknowledged_2xx": 74792,
+   "client_failures": 4934,
+   "status_counts": {
+    "201": 74792,
+    "500": 4911,
+    "0": 23
+   },
+   "acked_without_matching_order": 0,
+   "acked_order_number_mismatch": 0,
+   "orders": 74800,
+   "completed_idempotency_keys": 74800,
+   "orders_equal_completed_keys": true,
+   "orders_without_idempotency_record": 0,
+   "orders_shared_by_two_keys": 0,
+   "duplicate_order_numbers": 0,
+   "ambiguous_client_failed_but_committed": 8,
+   "ambiguous_detail": [
+    {
+     "key": "base1125b-33966",
+     "failover": 5,
+     "s": 0,
+     "e": "TimeoutError",
+     "ms": 10010,
+     "sent_after_t0_ms": 52720,
+     "reason": "client-timeout"
+    },
+    {
+     "key": "base1125b-33968",
+     "failover": 5,
+     "s": 0,
+     "e": "TimeoutError",
+     "ms": 10010,
+     "sent_after_t0_ms": 52920,
+     "reason": "client-timeout"
+    },
+    {
+     "key": "base1125b-33969",
+     "failover": 5,
+     "s": 0,
+     "e": "TimeoutError",
+     "ms": 10010,
+     "sent_after_t0_ms": 53020,
+     "reason": "client-timeout"
+    },
+    {
+     "key": "base1125b-33980",
+     "failover": 5,
+     "s": 0,
+     "e": "TimeoutError",
+     "ms": 10005,
+     "sent_after_t0_ms": 54120,
+     "reason": "client-timeout"
+    },
+    {
+     "key": "base1125b-33982",
+     "failover": 5,
+     "s": 0,
+     "e": "TimeoutError",
+     "ms": 10006,
+     "sent_after_t0_ms": 54320,
+     "reason": "client-timeout"
+    },
+    {
+     "key": "base1125b-33984",
+     "failover": 5,
+     "s": 0,
+     "e": "TimeoutError",
+     "ms": 10010,
+     "sent_after_t0_ms": 54520,
+     "reason": "client-timeout"
+    },
+    {
+     "key": "base1125b-33985",
+     "failover": 5,
+     "s": 0,
+     "e": "TimeoutError",
+     "ms": 10010,
+     "sent_after_t0_ms": 54620,
+     "reason": "client-timeout"
+    },
+    {
+     "key": "base1125b-33998",
+     "failover": 5,
+     "s": 0,
+     "e": "TimeoutError",
+     "ms": 10005,
+     "sent_after_t0_ms": 55920,
+     "reason": "client-timeout"
+    }
+   ],
+   "ambiguous_by_reason": {
+    "client-timeout": 8
+   },
+   "failed_and_ambiguous_by_failover": {
+    "1": {
+     "failed": 676,
+     "ambiguous": 0
+    },
+    "2": {
+     "failed": 306,
+     "ambiguous": 0
+    },
+    "3": {
+     "failed": 328,
+     "ambiguous": 0
+    },
+    "4": {
+     "failed": 690,
+     "ambiguous": 0
+    },
+    "5": {
+     "failed": 428,
+     "ambiguous": 8
+    },
+    "6": {
+     "failed": 671,
+     "ambiguous": 0
+    },
+    "7": {
+     "failed": 376,
+     "ambiguous": 0
+    },
+    "8": {
+     "failed": 593,
+     "ambiguous": 0
+    },
+    "9": {
+     "failed": 274,
+     "ambiguous": 0
+    },
+    "10": {
+     "failed": 592,
+     "ambiguous": 0
+    }
+   },
+   "ambiguous_replay_returned_same_order": 8,
+   "failed_without_order_created_on_replay": 4926,
+   "reserved": 74200.0,
+   "unreserved_orders": 600.0,
+   "reserved_equals_orders": false,
+   "outbox_events": 75400,
+   "outbox_published": 75400,
+   "outbox_by_status": {
+    "PUBLISHED": 75400
+   },
+   "outbox_fully_published": true,
+   "outbox_events_with_retries": 2,
+   "kafka_end_offset": 80327,
+   "outbox_published_in_kafka_window": [
+    80328,
+    80328
+   ],
+   "relay_duplicate_publishes": [
+    -1,
+    -1
+   ],
+   "inbox_rows": 75400,
+   "inbox_duplicates": 0,
+   "inbox_by_consumer": {
+    "erp-core-backorder-reallocation-v1": 75400
+   },
+   "kafka_committed_offsets_by_group": null,
+   "kafka_consumer_lag_by_group": null
+  },
+  "all": {
+   "write_gap_ms": {
+    "n": 10,
+    "median": 51858.5,
+    "min": 31093,
+    "max": 72354
+   },
+   "db_unreachable_ms": {
+    "n": 10,
+    "median": 35548.5,
+    "min": 24422,
+    "max": 45750
+   },
+   "app_after_db_ok_ms": {
+    "n": 10,
+    "median": 8850.0,
+    "min": -53,
+    "max": 33313
+   },
+   "pool_recovery_ms": {
+    "n": 10,
+    "median": 69500.0,
+    "min": 44122,
+    "max": 88529
+   },
+   "pool_after_db_ok_ms": {
+    "n": 10,
+    "median": 17997.0,
+    "min": 2000,
+    "max": 35581
+   },
+   "overhang_ms": {
+    "n": 10,
+    "median": 15742.0,
+    "min": 2777,
+    "max": 38718
+   },
+   "pool_overhang_ms": {
+    "n": 10,
+    "median": 31378.0,
+    "min": 13345,
+    "max": 48579
+   },
+   "failed": {
+    "n": 10,
+    "median": 510.0,
+    "min": 274,
+    "max": 690
+   },
+   "outbox_drain_ms": {
+    "n": 3,
+    "median": 49122,
+    "min": 47757,
+    "max": 70841
+   },
+   "outbox_drain_after_db_ok_ms": {
+    "n": 3,
+    "median": 9910,
+    "min": 5120,
+    "max": 24003
+   },
+   "dns_change_ms": {
+    "n": 10,
+    "median": 45665.0,
+    "min": 26227,
+    "max": 67788
+   },
+   "activity_dns_written_ms": {
+    "n": 6,
+    "median": 25253.5,
+    "min": 22275,
+    "max": 27349
+   },
+   "ha_healthy_ms": {
+    "n": 10,
+    "median": 381863.0,
+    "min": 368313,
+    "max": 428360
+   },
+   "p99_after_ms": {
+    "n": 10,
+    "median": 73.5,
+    "min": 51,
+    "max": 198
+   }
+  },
+  "Forced": {
+   "write_gap_ms": {
+    "n": 5,
+    "median": 40694,
+    "min": 31093,
+    "max": 71598
+   },
+   "db_unreachable_ms": {
+    "n": 5,
+    "median": 35597,
+    "min": 27117,
+    "max": 43636
+   },
+   "app_after_db_ok_ms": {
+    "n": 5,
+    "median": 3901,
+    "min": 1722,
+    "max": 26769
+   },
+   "pool_recovery_ms": {
+    "n": 5,
+    "median": 53824,
+    "min": 44122,
+    "max": 79765
+   },
+   "pool_after_db_ok_ms": {
+    "n": 5,
+    "median": 6221,
+    "min": 4120,
+    "max": 29005
+   },
+   "overhang_ms": {
+    "n": 5,
+    "median": 4499,
+    "min": 2777,
+    "max": 27962
+   },
+   "pool_overhang_ms": {
+    "n": 5,
+    "median": 18227,
+    "min": 13345,
+    "max": 36129
+   },
+   "failed": {
+    "n": 5,
+    "median": 376,
+    "min": 274,
+    "max": 676
+   },
+   "outbox_drain_ms": {
+    "n": 2,
+    "median": 48439.5,
+    "min": 47757,
+    "max": 49122
+   },
+   "outbox_drain_after_db_ok_ms": {
+    "n": 2,
+    "median": 7515.0,
+    "min": 5120,
+    "max": 9910
+   },
+   "dns_change_ms": {
+    "n": 5,
+    "median": 46828,
+    "min": 26227,
+    "max": 49760
+   },
+   "activity_dns_written_ms": {
+    "n": 3,
+    "median": 27094,
+    "min": 25138,
+    "max": 27349
+   },
+   "ha_healthy_ms": {
+    "n": 5,
+    "median": 381660,
+    "min": 368313,
+    "max": 400531
+   },
+   "p99_after_ms": {
+    "n": 5,
+    "median": 92,
+    "min": 51,
+    "max": 198
+   }
+  },
+  "Planned": {
+   "write_gap_ms": {
+    "n": 5,
+    "median": 62904,
+    "min": 34411,
+    "max": 72354
+   },
+   "db_unreachable_ms": {
+    "n": 5,
+    "median": 35500,
+    "min": 24422,
+    "max": 45750
+   },
+   "app_after_db_ok_ms": {
+    "n": 5,
+    "median": 19210,
+    "min": -53,
+    "max": 33313
+   },
+   "pool_recovery_ms": {
+    "n": 5,
+    "median": 71714,
+    "min": 48838,
+    "max": 88529
+   },
+   "pool_after_db_ok_ms": {
+    "n": 5,
+    "median": 20741,
+    "min": 2000,
+    "max": 35581
+   },
+   "overhang_ms": {
+    "n": 5,
+    "median": 26604,
+    "min": 9989,
+    "max": 38718
+   },
+   "pool_overhang_ms": {
+    "n": 5,
+    "median": 35032,
+    "min": 24416,
+    "max": 48579
+   },
+   "failed": {
+    "n": 5,
+    "median": 593,
+    "min": 306,
+    "max": 690
+   },
+   "outbox_drain_ms": {
+    "n": 1,
+    "median": 70841,
+    "min": 70841,
+    "max": 70841
+   },
+   "outbox_drain_after_db_ok_ms": {
+    "n": 1,
+    "median": 24003,
+    "min": 24003,
+    "max": 24003
+   },
+   "dns_change_ms": {
+    "n": 5,
+    "median": 44502,
+    "min": 36519,
+    "max": 67788
+   },
+   "activity_dns_written_ms": {
+    "n": 3,
+    "median": 23610,
+    "min": 22275,
+    "max": 25369
+   },
+   "ha_healthy_ms": {
+    "n": 5,
+    "median": 382066,
+    "min": 373074,
+    "max": 428360
+   },
+   "p99_after_ms": {
+    "n": 5,
+    "median": 66,
+    "min": 61,
+    "max": 147
+   }
+  },
+  "per_failover_app_after_db_ok_ms": [
+   26769,
+   -53,
+   1722,
+   19210,
+   2816,
+   33313,
+   4310,
+   13390,
+   3901,
+   19392
+  ],
+  "per_failover_overhang_ms": [
+   27962,
+   9989,
+   2777,
+   26604,
+   4499,
+   38718,
+   5394,
+   21495,
+   3976,
+   27404
+  ]
+ },
+ "tuned": {
+  "run": "tuned1125",
+  "reconciliation": {
+   "reconcile_source": "reconcile-final.json",
+   "requests": 47718,
+   "acknowledged_2xx": 45397,
+   "client_failures": 2321,
+   "status_counts": {
+    "201": 45397,
+    "500": 2301,
+    "0": 20
+   },
+   "acked_without_matching_order": 0,
+   "acked_order_number_mismatch": 0,
+   "orders": 45397,
+   "completed_idempotency_keys": 45397,
+   "orders_equal_completed_keys": true,
+   "orders_without_idempotency_record": 0,
+   "orders_shared_by_two_keys": 0,
+   "duplicate_order_numbers": 0,
+   "ambiguous_client_failed_but_committed": 0,
+   "ambiguous_detail": [],
+   "ambiguous_by_reason": {},
+   "failed_and_ambiguous_by_failover": {
+    "1": {
+     "failed": 425,
+     "ambiguous": 0
+    },
+    "2": {
+     "failed": 319,
+     "ambiguous": 0
+    },
+    "3": {
+     "failed": 279,
+     "ambiguous": 0
+    },
+    "4": {
+     "failed": 474,
+     "ambiguous": 0
+    },
+    "5": {
+     "failed": 474,
+     "ambiguous": 0
+    },
+    "6": {
+     "failed": 350,
+     "ambiguous": 0
+    }
+   },
+   "ambiguous_replay_returned_same_order": 0,
+   "failed_without_order_created_on_replay": 2321,
+   "reserved": 45397.0,
+   "unreserved_orders": 0.0,
+   "reserved_equals_orders": true,
+   "outbox_events": 45397,
+   "outbox_published": 45397,
+   "outbox_by_status": {
+    "PUBLISHED": 45397
+   },
+   "outbox_fully_published": true,
+   "outbox_events_with_retries": 1,
+   "kafka_end_offset": 51494,
+   "outbox_published_in_kafka_window": [
+    51493,
+    51493
+   ],
+   "relay_duplicate_publishes": [
+    1,
+    1
+   ],
+   "inbox_rows": 45397,
+   "inbox_duplicates": 0,
+   "inbox_by_consumer": {
+    "erp-core-backorder-reallocation-v1": 45397
+   },
+   "kafka_committed_offsets_by_group": null,
+   "kafka_consumer_lag_by_group": null
+  },
+  "all": {
+   "write_gap_ms": {
+    "n": 6,
+    "median": 43412.0,
+    "min": 32891,
+    "max": 51781
+   },
+   "db_unreachable_ms": {
+    "n": 6,
+    "median": 42523.0,
+    "min": 26138,
+    "max": 55449
+   },
+   "app_after_db_ok_ms": {
+    "n": 6,
+    "median": -4376.5,
+    "min": -5728,
+    "max": -249
+   },
+   "pool_recovery_ms": {
+    "n": 6,
+    "median": 62822.5,
+    "min": 43089,
+    "max": 72770
+   },
+   "pool_after_db_ok_ms": {
+    "n": 6,
+    "median": -500.0,
+    "min": -1001,
+    "max": 28841
+   },
+   "overhang_ms": {
+    "n": 6,
+    "median": -187.0,
+    "min": -4758,
+    "max": 9669
+   },
+   "pool_overhang_ms": {
+    "n": 6,
+    "median": 15192.5,
+    "min": 8810,
+    "max": 39458
+   },
+   "failed": {
+    "n": 6,
+    "median": 387.5,
+    "min": 279,
+    "max": 474
+   },
+   "outbox_drain_ms": {
+    "n": 6,
+    "median": 61774.5,
+    "min": 49767,
+    "max": 77801
+   },
+   "outbox_drain_after_db_ok_ms": {
+    "n": 6,
+    "median": 7000.5,
+    "min": 5838,
+    "max": 9085
+   },
+   "dns_change_ms": {
+    "n": 6,
+    "median": 47252.0,
+    "min": 24619,
+    "max": 57674
+   },
+   "activity_dns_written_ms": {
+    "n": 6,
+    "median": 27728.5,
+    "min": 20812,
+    "max": 32478
+   },
+   "ha_healthy_ms": {
+    "n": 6,
+    "median": 364632.0,
+    "min": 358770,
+    "max": 381418
+   },
+   "p99_after_ms": {
+    "n": 6,
+    "median": 80.5,
+    "min": 61,
+    "max": 111
+   }
+  },
+  "Forced": {
+   "write_gap_ms": {
+    "n": 3,
+    "median": 46840,
+    "min": 32891,
+    "max": 51718
+   },
+   "db_unreachable_ms": {
+    "n": 3,
+    "median": 51598,
+    "min": 34378,
+    "max": 55449
+   },
+   "app_after_db_ok_ms": {
+    "n": 3,
+    "median": -5019,
+    "min": -5728,
+    "max": -2198
+   },
+   "pool_recovery_ms": {
+    "n": 3,
+    "median": 60408,
+    "min": 50194,
+    "max": 67716
+   },
+   "pool_after_db_ok_ms": {
+    "n": 3,
+    "median": -1000,
+    "min": -1000,
+    "max": 0
+   },
+   "overhang_ms": {
+    "n": 3,
+    "median": -3731,
+    "min": -4758,
+    "max": -1487
+   },
+   "pool_overhang_ms": {
+    "n": 3,
+    "median": 12267,
+    "min": 8810,
+    "max": 15816
+   },
+   "failed": {
+    "n": 3,
+    "median": 425,
+    "min": 279,
+    "max": 474
+   },
+   "outbox_drain_ms": {
+    "n": 3,
+    "median": 67409,
+    "min": 56140,
+    "max": 77801
+   },
+   "outbox_drain_after_db_ok_ms": {
+    "n": 3,
+    "median": 6001,
+    "min": 5946,
+    "max": 9085
+   },
+   "dns_change_ms": {
+    "n": 3,
+    "median": 50338,
+    "min": 44166,
+    "max": 57674
+   },
+   "activity_dns_written_ms": {
+    "n": 3,
+    "median": 29319,
+    "min": 26138,
+    "max": 31065
+   },
+   "ha_healthy_ms": {
+    "n": 3,
+    "median": 364334,
+    "min": 362779,
+    "max": 364930
+   },
+   "p99_after_ms": {
+    "n": 3,
+    "median": 92,
+    "min": 83,
+    "max": 111
+   }
+  },
+  "Planned": {
+   "write_gap_ms": {
+    "n": 3,
+    "median": 39984,
+    "min": 35807,
+    "max": 51781
+   },
+   "db_unreachable_ms": {
+    "n": 3,
+    "median": 33312,
+    "min": 26138,
+    "max": 50668
+   },
+   "app_after_db_ok_ms": {
+    "n": 3,
+    "median": -3734,
+    "min": -5314,
+    "max": -249
+   },
+   "pool_recovery_ms": {
+    "n": 3,
+    "median": 65237,
+    "min": 43089,
+    "max": 72770
+   },
+   "pool_after_db_ok_ms": {
+    "n": 3,
+    "median": 0,
+    "min": -1001,
+    "max": 28841
+   },
+   "overhang_ms": {
+    "n": 3,
+    "median": 6672,
+    "min": 1113,
+    "max": 9669
+   },
+   "pool_overhang_ms": {
+    "n": 3,
+    "median": 16951,
+    "min": 14569,
+    "max": 39458
+   },
+   "failed": {
+    "n": 3,
+    "median": 350,
+    "min": 319,
+    "max": 474
+   },
+   "outbox_drain_ms": {
+    "n": 3,
+    "median": 51755,
+    "min": 49767,
+    "max": 74238
+   },
+   "outbox_drain_after_db_ok_ms": {
+    "n": 3,
+    "median": 8000,
+    "min": 5838,
+    "max": 8666
+   },
+   "dns_change_ms": {
+    "n": 3,
+    "median": 37059,
+    "min": 24619,
+    "max": 56180
+   },
+   "activity_dns_written_ms": {
+    "n": 3,
+    "median": 25694,
+    "min": 20812,
+    "max": 32478
+   },
+   "ha_healthy_ms": {
+    "n": 3,
+    "median": 376646,
+    "min": 358770,
+    "max": 381418
+   },
+   "p99_after_ms": {
+    "n": 3,
+    "median": 68,
+    "min": 61,
+    "max": 78
+   }
+  },
+  "per_failover_app_after_db_ok_ms": [
+   -5728,
+   -3734,
+   -2198,
+   -5314,
+   -5019,
+   -249
+  ],
+  "per_failover_overhang_ms": [
+   -4758,
+   9669,
+   -1487,
+   1113,
+   -3731,
+   6672
+  ]
+ },
+ "note": "lab drill; n = baseline 5 Forced + 5 Planned, tuned 3 Forced + 3 Planned; medians with min/max, no significance test; a metric's n can be lower where it is None"
+}

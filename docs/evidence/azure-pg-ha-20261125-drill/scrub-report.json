@@ -1,0 +1,14 @@
+{
+ "replacements": {
+  "ipv4": 18862,
+  "version-like-kept": 4
+ },
+ "distinct_ipv4_replaced": 3,
+ "placeholders": [
+  "<ip-1>",
+  "<pg-ip-1>",
+  "<pg-ip-2>"
+ ],
+ "identifiers_checked": 2,
+ "leaks_after_scrub": []
+}

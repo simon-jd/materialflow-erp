@@ -1,0 +1,27 @@
+#cloud-config
+# Docker Engine + Compose plugin from Ubuntu's archive, plus the client tools the drill uses on the VM.
+# Installed by mf-install.sh with retries instead of cloud-init's packages module: on 2026-11-25 a
+# first-boot apt timeout left the VM without Docker while the ready marker was still written.
+# mf-ready is written only when every package is installed and Docker runs; otherwise mf-failed
+# holds the reason and bin/mf-setup-vm.sh stops.
+write_files:
+  - path: /usr/local/sbin/mf-install.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      set -u
+      marker=/var/lib/cloud/instance
+      pkgs="docker.io docker-compose-v2 postgresql-client python3 jq dnsutils"
+      for i in 1 2 3 4 5; do
+        apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q $pkgs && break
+        echo "apt attempt $i failed; retrying in 30 s" >&2
+        sleep 30
+      done
+      for p in $pkgs; do
+        dpkg -s "$p" >/dev/null 2>&1 || { echo "package $p not installed" > "$marker/mf-failed"; exit 1; }
+      done
+      usermod -aG docker azureuser
+      systemctl enable --now docker || { echo "docker did not start" > "$marker/mf-failed"; exit 1; }
+      touch "$marker/mf-ready"
+runcmd:
+  - /usr/local/sbin/mf-install.sh
