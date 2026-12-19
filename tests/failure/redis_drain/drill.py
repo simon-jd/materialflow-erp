@@ -156,6 +156,7 @@ def gateway(image):
         env={
             "SPRING_DATA_REDIS_PASSWORD": PASS,
             "REDIS_HOST": "redis",
+            "MATERIALFLOW_GATEWAY_RATE_LIMIT_PEER": "redis-peer",
             "ERP_CORE_URI": "http://echo:8080",
             "SERVER_PORT": "8081",
             "JAVA_TOOL_OPTIONS": "-XX:ActiveProcessorCount=2 -Xmx512m",
@@ -196,6 +197,7 @@ def start_pair(prefix):
         "--timeout=60s",
     )
     service("redis", "primary", 6379)
+    service("redis-peer", "secondary", 6379)
     opts = [
         "redis-server",
         "--appendonly",
@@ -209,7 +211,11 @@ def start_pair(prefix):
         "--masterauth",
         PASS,
     ]
-    deploy("primary", REDIS, 6379, opts, {"REDISCLI_AUTH": PASS}, victim=True)
+    k("cordon", VICTIM + "2")
+    try:
+        deploy("primary", REDIS, 6379, opts, {"REDISCLI_AUTH": PASS}, victim=True)
+    finally:
+        k("uncordon", VICTIM + "2")
     check(pod_field("primary", "spec.nodeName") == VICTIM, "wrong drain target")
     ip = pod_field("primary", "status.podIP")
     deploy(
@@ -236,8 +242,37 @@ def stats():
 
 
 def run(image, prefix):
+    k(
+        "delete",
+        "deployment",
+        "gateway",
+        "--ignore-not-found",
+        "--wait=true",
+        "--timeout=60s",
+    )
     start_pair(prefix)
     gateway(image)
+    # A Ready pod is not proof that the client's Service routes to it yet.
+    # This TCP-only probe runs outside the load, never retry a benchmark POST.
+    k(
+        "exec",
+        "deploy/echo",
+        "--",
+        "python",
+        "-c",
+        """
+import socket, time
+deadline = time.monotonic() + 15
+while True:
+    try:
+        with socket.create_connection(("gateway",8081),timeout=1):
+            break
+    except OSError:
+        if time.monotonic() > deadline:
+            raise
+        time.sleep(0.2)
+""",
+    )
     check(load("no-auth", 1)[0][2] == 401, "authentication was not enforced")
     warm = load(prefix + "-warm", 25)
     check(
@@ -381,17 +416,47 @@ def cluster(work, images):
             "150s",
             timeout=240,
         )
+        # A registry image may carry an OCI index with uncached foreign layers.
+        # Import only the native platform into the two workers in this cluster.
+        arch = shell("docker", "version", "-f", "{{.Server.Arch}}")
+        platform_name = "linux/" + arch
+        archive = work / "linux.tar"
         shell(
-            "kind",
-            "load",
-            "docker-image",
+            "docker",
+            "image",
+            "save",
+            "--platform",
+            platform_name,
+            "-o",
+            archive,
             *images,
             REDIS,
             PYTHON,
-            "--name",
-            CLUSTER,
-            timeout=300,
+            timeout=240,
         )
+        for host in [VICTIM, VICTIM + "2"]:
+            with archive.open("rb") as source:
+                sp.run(
+                    [
+                        "docker",
+                        "exec",
+                        "-i",
+                        host,
+                        "ctr",
+                        "-n",
+                        "k8s.io",
+                        "images",
+                        "import",
+                        "--platform",
+                        platform_name,
+                        "-",
+                    ],
+                    stdin=source,
+                    check=True,
+                    timeout=180,
+                    stdout=sp.DEVNULL,
+                )
+        k("wait", "--for=condition=Ready", "nodes", "--all", "--timeout=90s")
         setup_backend()
         yield
     finally:
@@ -402,15 +467,22 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--candidate")
+    p.add_argument("--hardened", action="store_true")
+    p.add_argument("--reference", default=BASE)
     a = p.parse_args()
     a.out.mkdir()
-    revisions = {"base": BASE}
+    check(
+        len(a.reference) == 40 and all(c in "0123456789abcdef" for c in a.reference),
+        "use a full revision",
+    )
+    revisions = {"base": a.reference}
     if a.candidate:
         check(
             len(a.candidate) == 40
             and all(c in "0123456789abcdef" for c in a.candidate),
             "use a full commit",
         )
+        revisions["guard"] = "a1ffa5a97eaa96e0d76033abac961c8ab6c7ccda"
         revisions["candidate"] = a.candidate
     machine = dict(
         os=platform.platform(),
@@ -440,7 +512,46 @@ def main():
                     for name in list(images)[:: (-1 if j % 2 else 1)]:
                         prefix = f"{name}-{j}"
                         record["runs"][name].append(run(images[name], prefix))
-                        print(prefix, record["runs"][name][-1]["summary"], flush=True)
+                        summary = record["runs"][name][-1]["summary"]
+                        print(prefix, summary, flush=True)
+                        if name != "base" or a.hardened:
+                            check(
+                                summary["unconfirmed"] == 0,
+                                "accepted without a confirmed token",
+                            )
+                        if (name == "candidate" or a.hardened) and j == 0:
+                            burst = load("burst", 400, 300)
+                            check(
+                                all(
+                                    x[2] == 429
+                                    or (x[2] == 201 and x[4] is not None and x[4] >= 0)
+                                    for x in burst
+                                )
+                                and any(x[2] == 429 for x in burst),
+                                "quota not enforced",
+                            )
+                            k(
+                                "scale",
+                                "deployment/primary",
+                                "deployment/secondary",
+                                "--replicas=0",
+                            )
+                            for label in ("primary", "secondary"):
+                                wait_for(
+                                    lambda app=label: not k(
+                                        "get", "pods", "-l", "app=" + app, "-o", "name"
+                                    ),
+                                    "redis stop",
+                                )
+                            offline = load("offline", 30)
+                            check(
+                                all(x[2] == 503 for x in offline),
+                                "disconnected limiter did not close",
+                            )
+                            record["faults"] = {
+                                "burst": dict(Counter(x[2] for x in burst)),
+                                "offline": dict(Counter(x[2] for x in offline)),
+                            }
                         (a.out / "results.json").write_text(
                             json.dumps(record, allow_nan=False) + "\n"
                         )
