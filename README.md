@@ -17,6 +17,8 @@ verified over public HTTPS) or on AWS from the included Terraform.
 
 ## Highlights
 
+[Redis handoff under load](PERF_REPORT.md) covers 18 planned drains, including quota confirmation, a burst and a total Redis outage.
+
 Measurements are local runs on an Apple Silicon laptop with synthetic data unless a row
 says Azure. Each row links to its evidence folder, which records the method, environment and
 raw results.

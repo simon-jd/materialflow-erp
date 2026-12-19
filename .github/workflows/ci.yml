@@ -24,6 +24,8 @@ jobs:
         run: mvn -B -ntp -Pquality -DskipTests verify
       - name: Performance evidence parser regression tests
         run: python3 -m unittest discover -s tests/performance -p 'test_*.py'
+      - name: Verify gateway drain evidence
+        run: python3 -m unittest discover -s tests/failure/redis_drain -p 'test_*.py'
       - name: Upload test and coverage evidence
         if: always()
         uses: actions/upload-artifact@v4
