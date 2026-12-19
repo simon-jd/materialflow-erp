@@ -1,14 +1,7 @@
 package com.materialflow.gateway.filter;
 
-import java.nio.charset.StandardCharsets;
-import java.time.Duration;
-import java.util.Set;
 import java.util.UUID;
 import org.springframework.core.Ordered;
-import org.springframework.data.redis.core.ReactiveStringRedisTemplate;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
@@ -17,14 +10,6 @@ import reactor.core.publisher.Mono;
 
 @Component
 public class RequestProtectionFilter implements GlobalFilter, Ordered {
-    private static final Set<HttpMethod> SENSITIVE_WRITES = Set.of(
-            HttpMethod.POST, HttpMethod.PUT, HttpMethod.PATCH, HttpMethod.DELETE);
-    private final ReactiveStringRedisTemplate redis;
-
-    public RequestProtectionFilter(ReactiveStringRedisTemplate redis) {
-        this.redis = redis;
-    }
-
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         String supplied = exchange.getRequest().getHeaders().getFirst("X-Request-Id");
@@ -42,23 +27,7 @@ public class RequestProtectionFilter implements GlobalFilter, Ordered {
                     ? generatedTraceParent
                     : headers.getFirst("traceparent"));
         })).build();
-        if (!SENSITIVE_WRITES.contains(exchange.getRequest().getMethod())) {
-            return chain.filter(enriched);
-        }
-        return redis.opsForValue().get("materialflow:gateway:availability-probe")
-                .timeout(Duration.ofMillis(250))
-                .thenReturn(true)
-                .onErrorReturn(false)
-                .flatMap(available -> available ? chain.filter(enriched) : unavailable(exchange, requestId));
-    }
-
-    private Mono<Void> unavailable(ServerWebExchange exchange, String requestId) {
-        exchange.getResponse().setStatusCode(HttpStatus.SERVICE_UNAVAILABLE);
-        exchange.getResponse().getHeaders().setContentType(MediaType.APPLICATION_JSON);
-        byte[] body = ("{\"error_code\":\"SHARED_RATE_LIMITER_UNAVAILABLE\","
-                + "\"message\":\"Write protection is temporarily unavailable\","
-                + "\"traceId\":\"" + requestId + "\"}").getBytes(StandardCharsets.UTF_8);
-        return exchange.getResponse().writeWith(Mono.just(exchange.getResponse().bufferFactory().wrap(body)));
+        return chain.filter(enriched);
     }
 
     @Override
